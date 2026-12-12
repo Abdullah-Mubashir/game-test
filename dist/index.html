@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A silent top-down action playtest on a frozen Arctic causeway.">
+<title>Lion in the Snow</title>
+<link rel="stylesheet" href="style.css">
+<script src="tracker-policy.js" defer></script>
+<script src="vendor/three.min.js" defer></script>
+<script src="vendor/operator-locomotion.js" defer></script>
+<script src="assets/arctic-operator-albedo.js" defer></script>
+<script src="assets/field-operator-albedo.js" defer></script>
+<script src="operator-rig.js" defer></script>
+<script src="snow-surface.js" defer></script>
+<script src="third-person.js" defer></script>
+<script src="controls.js" defer></script>
+<script src="game.js" defer></script>
+</head>
+<body>
+<main class="shell">
+  <header class="masthead">
+    <a class="brand" href="./" aria-label="Lion in the Snow"><span class="brand-mark" aria-hidden="true"></span>LION IN THE SNOW</a>
+    <div class="view-controls">
+      <button id="outfit-toggle" class="view-toggle" type="button" hidden>Outfit · Field</button>
+      <button id="view-toggle" class="view-toggle" type="button" hidden>Switch to 2D</button>
+      <span class="build">FIELD PLAYTEST <b>19</b></span>
+    </div>
+  </header>
+  <section class="stage" aria-label="Snowbound Causeway playtest">
+    <canvas id="field" width="1200" height="675" aria-label="Top-down battlefield. Use WASD to move and the mouse to aim."></canvas>
+    <canvas id="field-3d" aria-label="Third-person battlefield. Use WASD to move, right-drag to look, and left-click to fire." hidden></canvas>
+    <div id="sight-3d" class="sight-3d" aria-hidden="true" hidden></div>
+    <div class="hud" id="hud" hidden>
+      <div class="topline">
+        <div class="objective"><span class="eyebrow">SNOWBOUND CAUSEWAY</span><strong id="task">Inspect the evacuation uplink</strong><span id="task-detail">Evac beacon offline</span></div>
+        <div class="top-right"><div class="clock" id="clock"><span class="eyebrow" id="wave-label" aria-live="polite">REINFORCEMENTS</span><strong id="time">01:25</strong><span id="wind">BLOWING SNOW</span></div><button id="pause" aria-label="Pause game">Ⅱ</button></div>
+      </div>
+      <div id="direction-3d" class="direction-3d" hidden></div>
+      <div id="prompt" class="prompt" hidden></div>
+      <div class="bottomline">
+        <div class="readout"><span class="eyebrow">SUIT INTEGRITY</span><strong id="health">60 / 60</strong><div class="meter"><i id="health-bar"></i></div></div>
+        <div class="readout" id="field-condition"><span class="eyebrow">STAMINA</span><strong id="stamina">100%</strong></div>
+        <div class="readout" id="weapon-status"><span class="eyebrow">PISTOL</span><strong id="ammo">8 / 8</strong><span id="ammo-reserve">24 SPARE</span><span id="ammo-state">R · RELOAD</span></div>
+        <div class="readout"><span class="eyebrow">EMP</span><strong id="emp">READY</strong><span id="emp-control">SPACE · PULSE</span></div><div class="readout" id="snow-status"><span class="eyebrow">SNOW COVER</span><strong id="stealth">READY</strong><span id="weather">Q READY · F 3</span></div>
+      </div>
+    </div>
+    <div class="scrim" id="overlay">
+      <div class="briefing" id="briefing">
+        <p class="eyebrow"><span class="beacon"></span> OPERATION / SNOWBOUND CAUSEWAY</p>
+        <h1 id="headline">LION IN<br>THE SNOW<span>.</span></h1>
+        <p class="story" id="brief">Canadian Arctic, 2040. You’re a recon operator cut off by a whiteout. Recover the spare cell, restore the evacuation uplink, and reach pickup before the patrols close in.</p>
+        <p class="run-stats" id="run-stats" hidden></p>
+        <button class="primary" id="action">Deploy</button>
+        <p id="gamepad-menu" class="gamepad-menu" hidden></p>
+        <div class="tracker-option" id="tracker-option">
+          <label><input type="checkbox" id="learned-tracker" checked> SSI squad AI</label>
+          <p id="memory-detail" role="status">Trained enemies adapt after completed runs.</p>
+          <button class="memory-reset" id="reset-memory" hidden>Reset enemy memory</button>
+        </div>
+      </div>
+      <div class="intel" id="intel" aria-hidden="true"><span class="eyebrow">ARCTIC THEATER</span><strong>80<span>%</span></strong><span>TERRITORY LOST</span></div>
+    </div>
+  </section>
+  <footer aria-label="Game controls">
+    <div id="input-status" class="input-status" role="status">Keyboard &amp; mouse</div>
+    <div id="control-list" class="controls"></div>
+  </footer>
+</main>
+</body>
+</html>
